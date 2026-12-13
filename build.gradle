@@ -1,0 +1,36 @@
+plugins { id 'java' }
+
+repositories {
+  mavenLocal()
+  maven { url = 'https://repo.runelite.net' }
+  mavenCentral()
+}
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(11)
+  }
+}
+
+def runeLiteVersion = 'latest.release'
+
+dependencies {
+  compileOnly group: 'net.runelite', name: 'client', version: runeLiteVersion
+  compileOnly 'org.projectlombok:lombok:1.18.48'
+  annotationProcessor 'org.projectlombok:lombok:1.18.48'
+  testImplementation 'junit:junit:4.12'
+  testImplementation group: 'net.runelite', name: 'client', version: runeLiteVersion
+  testImplementation group: 'net.runelite', name: 'jshell', version: runeLiteVersion
+}
+
+tasks.withType(JavaCompile).configureEach {
+  options.encoding = 'UTF-8'
+  options.release.set(11)
+}
+
+task run(type: JavaExec) {
+  classpath = sourceSets.test.runtimeClasspath
+  mainClass = 'com.fliphelper.FlipHelperTest'
+  jvmArgs '-ea'
+  args '--developer-mode'
+}
