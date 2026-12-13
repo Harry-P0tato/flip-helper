@@ -57,7 +57,7 @@ public class FlipHelperPlugin extends Plugin
     private static final String GROUP = "fliphelper";
     private static final String API = "https://prices.runescape.wiki/api/v1/osrs/";
     // The Wiki asks for a descriptive User-Agent with a way to contact you.
-    private static final String AGENT = "flip-helper RuneLite plugin (contact: Harry P0tato)";
+    private static final String AGENT = "flip-helper RuneLite plugin (contact: https://github.com/Harry-P0tato/flip-helper)";
     private static final int CANDIDATES = 40;
     private static final long SERIES_TTL_MS = 15 * 60 * 1000L;
     private static final int INVENTORY_CONTAINER = 93;
