@@ -373,14 +373,13 @@ public class FlipHelperPlugin extends Plugin
         return config.autoCash() && invCash > 0 ? invCash : config.cash();
     }
 
-    private JsonArray series(int id) throws IOException, InterruptedException
+    private JsonArray series(int id) throws IOException
     {
         Series cached = cache.get(id);
         if (cached != null && System.currentTimeMillis() - cached.fetched < SERIES_TTL_MS)
         {
             return cached.data;
         }
-        Thread.sleep(120); // be gentle with the Wiki API
         JsonArray data = get("timeseries?timestep=1h&id=" + id, JsonObject.class).getAsJsonArray("data");
         cache.put(id, new Series(data));
         return data;
@@ -540,10 +539,6 @@ public class FlipHelperPlugin extends Plugin
             }
             publishFlips(top, false);
             publishOffers();
-        }
-        catch (InterruptedException e)
-        {
-            Thread.currentThread().interrupt();
         }
         catch (Exception e)
         {
